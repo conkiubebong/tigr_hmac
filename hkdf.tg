@@ -17,7 +17,10 @@ def hkdf_extract(hash_name: str, salt: list[int], ikm: list[int]) -> list[int]:
         while i < n:
             key.append(0)
             i = i + 1
-    return Hmac(hash_name, key).mac(ikm)
+    # Keep the Hmac in a local: DaoMai (0.2.71) never frees a temporary receiver
+    # that holds class fields, so `Hmac(..).mac(..)` leaks on every call.
+    keyed = Hmac(hash_name, key)
+    return keyed.mac(ikm)
 
 def hkdf_expand(hash_name: str, prk: list[int], info: list[int], length: int) -> list[int]:
     # OKM of `length` bytes. length must be 0 .. 255 * HashLen, else ValueError.
