@@ -13,7 +13,7 @@
     "sha256",
     "sha512"
   ],
-  "latest": "v0.2.1",
+  "latest": "v0.2.2",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-hmac/releases/download/v0.1.0/tigr-hmac-v0.1.0.zip",
@@ -35,6 +35,14 @@
       "url": "https://github.com/conkiubebong/tigr_hmac/releases/download/v0.2.1/tigr_hmac-v0.2.1.zip",
       "sha256": "5d9902b7f036f3be8bd689cdfdb7734fe7b49524739c091db4362ab2c5d4c0d5",
       "date": "2026-12-15",
+      "dependencies": {
+        "tigr_sha256": "v0.4.0"
+      }
+    },
+    "v0.2.2": {
+      "url": "https://github.com/conkiubebong/tigr_hmac/releases/download/v0.2.2/tigr_hmac-v0.2.2.zip",
+      "sha256": "54b6952fc8bcc324ccb57380576a2f840f881ae50d7beca970b580b893a0ac68",
+      "date": "2026-12-31",
       "dependencies": {
         "tigr_sha256": "v0.4.0"
       }
